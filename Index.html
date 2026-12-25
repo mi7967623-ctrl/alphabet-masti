@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alphabet Masti A to Z</title>
+<meta name="claude:search" content="Alphabet Masti is a party game where players make sentences from A to Z against a timer. Play solo, pass one phone around, or try a local chat battle demo. Colorful letter tiles, mobile first.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0ff;--card:#fff;--ink:#22164d;--pri:#5b2be0;--hot:#e62e7b;--sun:#ffc928;--ok:#0b7a55;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#170f36;--card:#271c55;--ink:#f3efff;--pri:#8d68ff;--ok:#4ddba8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#170f36;--card:#271c55;--ink:#f3efff;--pri:#8d68ff;--ok:#4ddba8;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.35 'Baloo 2',system-ui,sans-serif}
+body.love{--pri:#c81e64}
+main{max-width:440px;margin:auto;padding:16px}
+h1{font-size:40px;line-height:1;margin:8px 0;font-weight:800}
+h2{margin:6px 0}
+button,input,select{font:inherit;border-radius:14px;min-height:50px;width:100%;margin:5px 0;padding:10px 14px}
+input,select{background:var(--card);color:var(--ink);border:2px solid var(--pri)}
+button{border:0;background:var(--pri);color:#fff;font-weight:800;box-shadow:0 4px 0 #0004;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:none}
+.alt{background:var(--card);color:var(--ink)}
+.hot{background:#c81e64}
+.grid,.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{width:170px;height:170px;margin:14px auto;display:grid;place-items:center;background:var(--sun);color:#22164d;border-radius:30px;font-size:120px;font-weight:800;transform:rotate(-4deg);box-shadow:8px 10px 0 var(--hot);animation:pop .3s}
+@keyframes pop{from{transform:scale(.6) rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){.tile{animation:none}}
+.time{font-size:34px;font-weight:800;text-align:center}
+.bar{height:12px;background:var(--card);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--hot)}
+.p{display:flex;justify-content:space-between;background:var(--card);border-radius:14px;padding:10px 14px;margin:6px 0}
+.chat{max-height:200px;overflow:auto}
+.msg{background:var(--card);border-radius:14px;padding:8px 12px;margin:6px 0;width:85%}
+.msg.r{margin-left:auto;border:2px solid var(--hot)}
+.c{text-align:center}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(30%,1fr));gap:5px}
+.chip{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--card);border-radius:12px;padding:6px 8px;font-size:14px;text-align:center;border:3px solid transparent}
+.chip b{display:block;font-size:22px}.chip.on{border-color:var(--hot);animation:pop .35s}
+.chips+.bar{margin-top:8px;height:8px}
+.turn{animation:pop .4s}
+.say{font-size:24px;font-weight:800}.say small{display:block;font-size:15px;font-weight:500}
+.rule{justify-content:flex-start;gap:12px;font-size:15px}
+.big{font-size:80px;animation:pop .5s}
+.good .time{color:var(--ok);animation:pop .6s}.bad{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.low{color:#e62e2e;animation:shake .3s}
+.dots{animation:blink 1s infinite alternate}@keyframes blink{to{opacity:.3}}
+label{display:block}
+@media(max-height:760px){main{padding:8px 12px}.tile{width:76px;height:76px;font-size:54px;margin:6px auto;border-radius:20px}
+.chip{font-size:12px;padding:2px 4px;line-height:1.2}.chip b{font-size:16px}.turn{font-size:20px;margin:2px 0}.say{font-size:19px;line-height:1.2}.say small{font-size:13px}
+.time{font-size:24px;line-height:1.1}#s,#done{min-height:42px;margin:3px 0;padding:6px 12px}.err{margin:0;min-height:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-height:500px){.tile{width:90px;height:90px;font-size:62px;margin:8px auto}}
+.err{color:var(--ok);font-weight:800;min-height:23px}
+h3{margin:12px 0 4px}
+.card,.opt{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:8px 12px;margin:5px 0}
+.card{border:3px solid transparent}.card:has(:checked){border-color:var(--hot)}.card small{display:block;font-size:13px}
+.card input,.opt input{width:20px;min-height:20px;flex:none;margin:0}
+.diff{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.diff button{padding:6px 2px;font-size:15px;border-bottom:5px solid}
+.d-easy{border-color:#1a9c62}.d-normal{border-color:#2874e0}.d-hard{border-color:#e07a10}.d-expert{border-color:#d22}.sel{outline:3px solid var(--hot)}
+.badge{text-align:center;font-weight:800;border-radius:10px;margin:4px 0;animation:pop .5s}.gold{background:var(--sun);color:#22164d}.red{background:#c4202f;color:#fff}
+.chip.out{opacity:.45}.code{font-size:44px;font-weight:800;letter-spacing:6px}.note{font-size:14px}
+.credit{text-align:center;font-size:13px;opacity:.75;margin:8px 0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const app=document.getElementById('app'),AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+// Same rules as the server's private.check_sentence
+const words=t=>t.split(/ +/).filter(w=>/[A-Za-z]/.test(w));
+function check(t,L){
+if(!/^[A-Za-z0-9 .,!?;:'"()‘’“”…-]+$/.test(t))return 'Sirf English huroof mein likhein';
+const w=words(t);
+if(w.length<2)return 'Kam az kam 2 lafz chahiye';
+if(t.trim()[0].toUpperCase()!=L)return 'Jumla '+L+' se shuru nahi hua';
+return ''}
+const AV=['🦁','🐼','🦊','🐸','🦄','🐯'];
+const FUN=['khane ke baare mein mazahiya baat','kisi janwar ka zikr karein','filmi andaaz mein bolein','ek ajeeb bahana banayein','news reader ban kar bolein'];
+const LOVE=['partner ki ek khoobi batayein','apni pehli mulaqat yaad karein','partner se ek pyara wada karein','shayarana andaaz mein bolein','partner ka shukriya ada karein'];
+const norm=t=>t.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/ +/g,' ').trim();
+// Publishable key is safe in the app. NEVER put a secret or service_role key here.
+const SB_URL='https://ixubltdiygyweldskjsp.supabase.co';
+const PUBLISHABLE_KEY='sb_publishable_7fe_Z0exQVnMtr30K0L97w_J9slmFW0'; // yahan sirf sb_publishable_... wali key aayegi
+const KEY_IN=window.SB_KEY||PUBLISHABLE_KEY,SB_KEY=/^sb_publishable_/.test(KEY_IN)?KEY_IN:''; // secret key qabool nahi
+let sb,chan,poll,O,G,later,timer,sound=true,ac;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function beep(f,d=.12){if(!sound)return;try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function screen(h){clearInterval(timer);clearTimeout(later);app.innerHTML=h;scrollTo(0,0)}
+function btn(id,fn){document.getElementById(id).onclick=fn}
+const val=id=>document.getElementById(id).value;
+
+const BOT=Object.fromEntries("A:Aaj mausam acha hai|Aam bohat meetha hai;B:Barish hone wali hai|Bhai ghar aa gaya;C:Chalo chai peete hain|Chand nikal aaya hai;D:Dil bohat khush hai|Dost milne aaya hai;E:Ek kahani sunao yaar|Eid ki tayari karo;F:Fawad cricket khel raha hai|Fridge mein kheer hai;G:Garmi bohat zyada hai|Ghar chalte hain ab;H:Hum sair ko jayenge|Haan yeh theek hai;I:Idhar aa kar baitho|Itni jaldi kya hai;J:Jaldi se khana lao|Jungle mein sher hai;K:Kal school jana hai|Kitab mez par hai;L:Lassi thandi aur meethi hai|Larka tez bhaag raha hai;M:Mujhe biryani pasand hai|Meri billi so rahi hai;N:Nani kahani sunati hain|Neend bohat aa rahi hai;O:Oont registan mein chalta hai|Office se chutti mili;P:Pani thanda pila do|Phool bohat pyare hain;Q:Qulfi khane chalte hain|Qalam kahan rakh diya;R:Raat ko taare chamakte hain|Roti garam garam hai;S:Subah jaldi uthna chahiye|Sab log khush hain;T:Titli phool par baithi hai|Tum kahan ja rahe ho;U:Ustad ne sabaq parhaya|Udhar dekho kaun aaya;V:Video bohat mazahiya thi|Vaada karo phir aoge;W:Waqt bohat keemti hai|Wah kya baat hai;X:Xbox par game khelenge|Xerox ki dukaan band hai;Y:Yaar chalo ghoomne chalein|Yeh mera ghar hai;Z:Zara meri baat suno|Zebra ki dhariyan dekho".split(';').map(x=>[x[0],x.slice(2).split('|')]));
+const LEVEL={easy:{n:'Easy',miss:.35,d:.7},normal:{n:'Normal',miss:.15,d:.45},hard:{n:'Hard',miss:0,d:.2}};
+const TITLE={couple:'Couple Battle',friends:'Friends Battle',family:'Family Party',solo:'Solo Challenge',daily:'Daily A to Z',chat:'Chat Battle (isi phone par)',online:'Online Room'};
+const TYPES={classic:['🔤','Classic A to Z','A se Z tak, 26 letters'],reverse:['⏪','Reverse Z to A','Z se A tak, 26 letters'],random:['🎲','Random Alphabet','26 letters, mix order'],surprise:['🎁','Surprise Challenge','Har turn: chhupa letter, kabhi Double ya Fast'],custom:['🛠️','Custom Game','Apne letters aur order']};
+const OPTS={fast:['⚡ Fast Timer','Time 40% kam (kam az kam 5 sec).'],double:['💎 Double Points','Har 5th turn ke points double.'],firstword:['🚫 No Repeated First Word','Letter dobara aaye to pichla pehla lafz dobara nahi chalega (rematch mein bhi).'],sudden:['💀 Sudden Death','Ek ghalti ya timeout aur player bahar.'],repeat:['♻️ Repeat Letters','Random order mein letter dobara aa sakta hai.']};
+const DIFF={easy:['Easy',30,[]],normal:['Normal',15,[]],hard:['Hard',10,['firstword','double']],expert:['Expert',10,['fast','sudden','firstword']]};
+const firstWord=t=>(t.toLowerCase().match(/[a-z][a-z'’]*/)||[''])[0].replace(/['’]/g,'');
+const usedFirst=t=>past.first.includes(letter()+':'+firstWord(t));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let past={first:[]};
+
+function makeLetters(c){
+let a=AZ.indexOf(c.from),b=AZ.indexOf(c.to),o=c.order;
+if(c.type=='classic')return [...AZ];if(c.type=='reverse')return [...AZ].reverse();
+if(c.type!='custom'){a=0;b=25;o='random'}
+const n=(o=='backward'?(a-b+26)%26:(b-a+26)%26)+1;
+let l=Array.from({length:n},(_,i)=>AZ[(a+(o=='backward'?-i:i)+26)%26]);
+if(o=='random')l=c.opts.includes('repeat')?l.map(()=>l[Math.random()*l.length|0]):shuffle(l);
+return l;
+}
+
+function stop(){clearInterval(poll);if(chan){sb.removeChannel(chan);chan=null}}
+function home(){
+stop();document.body.className='';G=null;past={first:[]};
+screen(`<div class="c"><h1>Alphabet Masti<br>A to Z</h1><p>Socho, Bolo, Hansaao, Jeeto!</p></div>
+<button class="hot" data-m="couple">💞 Couple Battle</button>
+<div class="grid"><button data-m="friends">🎉 Friends Battle</button><button data-m="family">👨‍👩‍👧 Family Party</button><button data-m="solo">🤖 Solo / Computer</button><button data-m="daily">📅 Daily A to Z</button></div>
+<button data-m="chat">💬 Chat Battle (isi phone)</button>
+<button class="hot" id="on">🌐 Online Room${SB_KEY?'':' (setup baqi)'}</button>
+<div class="row"><button class="alt" id="snd">${sound?'🔊 Sound on':'🔇 Sound off'}</button><button class="alt" id="th">🌓 Theme</button></div>
+<button class="alt" id="about">ℹ️ About / Credits</button><p class="credit">Created &amp; Developed by Mazhar Jalali</p>`);
+btn('about',about);
+app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setup(b.dataset.m));
+btn('on',onlineHome);
+btn('snd',()=>{sound=!sound;home()});
+btn('th',()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark'});
+}
+
+function about(){
+screen(`<div class="c"><h2>About / Credits</h2><h1>Alphabet Masti<br>A to Z</h1><p>Socho, Bolo, Hansaao, Jeeto!</p><p><b>Created &amp; Developed by Mazhar Jalali</b></p></div><button id="back">Wapas</button>`);
+btn('back',home);
+}
+
+// Game type, difficulty and challenge picker (used by local and online)
+function picker(timeSel){
+const az=sel=>[...AZ].map(x=>`<option ${x==sel?'selected':''}>${x}</option>`).join('');
+return `<h3>Choose Game Type</h3>${Object.entries(TYPES).map(([k,t])=>`<label class="card"><input type="radio" name="type" value="${k}" ${k=='classic'?'checked':''}><span><b>${t[0]} ${t[1]}</b><small>${t[2]}</small></span></label>`).join('')}
+<div id="cust" hidden><div class="row"><label>Shuru<select id="from">${az('A')}</select></label><label>Aakhir<select id="to">${az('E')}</select></label></div><label>Order<select id="order"><option value="forward">Aage (A→Z)</option><option value="backward">Ulta (Z→A)</option><option value="random">Random</option></select></label></div>
+<h3>Level</h3><div class="diff">${Object.entries(DIFF).map(([k,d])=>`<button type="button" class="alt d-${k}" data-d="${k}">${d[0]}</button>`).join('')}</div>
+<h3>Challenges</h3>${Object.entries(OPTS).map(([k,o])=>`<label class="opt"><input type="checkbox" value="${k}">${o[0]}</label>`).join('')}
+<p class="note">✔️ No Repeated Sentence hamesha on hai.</p>
+<label>Har turn ka time<select id="sec">${[10,15,30,60].map(n=>`<option value="${n}" ${n==timeSel?'selected':''}>${n} seconds</option>`).join('')}</select></label>`;
+}
+function wire(){
+app.querySelectorAll('[name=type]').forEach(r=>r.onchange=()=>{const c=document.getElementById('cust');c.hidden=r.value!='custom'});
+app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const d=DIFF[b.dataset.d];document.getElementById('sec').value=d[1];app.querySelectorAll('.opt input').forEach(x=>x.checked=d[2].includes(x.value));app.querySelectorAll('[data-d]').forEach(y=>y.classList.toggle('sel',y==b))});
+}
+const picked=()=>({type:app.querySelector('[name=type]:checked').value,opts:[...app.querySelectorAll('.opt input:checked')].map(x=>x.value),from:val('from'),to:val('to'),order:val('order'),sec:+val('sec')});
+
+function setup(m){
+const solo=m=='solo'||m=='daily',two=m=='couple'||m=='chat';
+document.body.className=m=='couple'?'love':'';
+screen(`<h2>${TITLE[m]}</h2>
+<label>${solo?'Apna naam':two?'Dono ke naam, comma se alag':'2 se 6 naam, comma se alag'}<input id="names" autocomplete="off" placeholder="${solo?'Apna naam likhein':'Naam, naam'}"></label>
+${m=='solo'?`<label>Saamne kaun?<select id="bot"><option value="easy">🤖 Computer: Easy</option><option value="normal" selected>🤖 Computer: Normal</option><option value="hard">🤖 Computer: Hard</option><option value="">Koi nahi, akele practice</option></select></label>`:''}
+${m=='daily'?'<p>Aaj ke 26 letters, sab ke liye ek hi order.</p><select id="sec" hidden><option value="15">15</option></select>':picker(m=='chat'?30:10)}
+<p class="err" id="e"></p><button id="go">Aage: Rules</button><button class="alt" id="back">Wapas</button>`);
+wire();btn('back',home);
+btn('go',()=>{
+let n=val('names').split(/[,،]/).map(x=>x.trim().slice(0,14)).filter(Boolean);
+const min=solo?1:2,max=solo?1:two?2:6;
+if(n.length<min||n.length>max){document.getElementById('e').textContent=(min==max?min:min+' se '+max)+' naam likhein';return}
+const c={m,names:n,bot:m=='solo'?val('bot'):'',...(m=='daily'?{type:'daily',opts:[],sec:15}:picked())};
+rules(c,()=>start(c),'Start Game',()=>setup(m));
+});
+}
+
+function rules(c,go,label,back){
+const t=TYPES[c.type]||['📅','Daily A to Z','Aaj ka order'];
+screen(`<div class="c"><h2>📜 ${TITLE[c.m]} ke Rules</h2></div>
+${[[t[0],`<b>${t[1]}</b>: ${t[2]}. Zyada points jeetta hai.`],
+['🔁','Baari baari, har turn ek koshish. Naam screen par likha hoga.'],
+['🔤','Jumle ka sab se pehla harf diya gaya letter ho. Kam az kam 2 lafz, English huroof mein. Wahi jumla dobara nahi.'],
+['⏱️',c.sec+' seconds. Time khatam to 0 points aur agla turn.'],
+['🏆','Sahi: 10 points, tezi ka 5 tak bonus. Ghalat: 0.'],
+...c.opts.map(o=>[OPTS[o][0].split(' ')[0],`<b>${OPTS[o][0].split(' ').slice(1).join(' ')}</b>: ${OPTS[o][1]}`]),
+['📲',c.m=='online'?'Room bana kar invite code WhatsApp par bhejein. Dost Join Room mein code daale.':'Yeh game isi phone par hai. Alag phones ke liye Online Room chunein.']].map(r=>`<div class="p rule"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}
+<button class="hot" id="go">${label}</button><button class="alt" id="back">Wapas</button>`);
+btn('go',go);btn('back',back);
+}
+
+function start(c){
+let letters;
+if(c.m=='daily'){letters=[...AZ];const d=new Date();let x=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();for(let i=25;i>0;i--){x=(x*48271)%2147483647;const j=x%(i+1);[letters[i],letters[j]]=[letters[j],letters[i]]}}
+else letters=makeLetters(c);
+const p=c.names.map((n,i)=>({n,a:AV[i],s:0}));
+if(c.bot)p.push({n:`Computer (Bot, ${LEVEL[c.bot].n})`,a:'🤖',s:0,bot:c.bot});
+G={...c,c,letters,i:0,k:0,total:letters.length,p,log:[],used:[]};
+ready();
+}
+
+const cur=()=>G.p[G.k];
+const letter=()=>G.letters[G.i];
+const alive=()=>G.p.filter(p=>!p.out);
+const special=()=>G.type=='surprise'?G.sp:G.opts.includes('double')&&(G.i+1)%5==0?'double':'none';
+const turnSec=()=>G.opts.includes('fast')||special()=='fast'?Math.max(5,Math.ceil(G.sec*.6)):G.sec;
+const badge=sp=>sp=='double'?'<div class="badge gold">💎 DOUBLE POINTS</div>':sp=='fast'?'<div class="badge red">⚡ FAST TURN</div>':'';
+const chips=()=>`<div class="chips">${G.p.map((p,i)=>`<div class="chip ${i==G.k?'on':''} ${p.out?'out':''}">${p.out?'💀':p.a} ${esc(p.n)}<b>${p.s}</b></div>`).join('')}</div>`;
+const head=()=>`${chips()}<div class="bar"><i style="width:${G.i/G.total*100}%"></i></div><h2 class="c turn">${cur().a} ${esc(cur().n)} ki baari</h2>`;
+const over=()=>G.i>=G.total||(G.opts.includes('sudden')&&alive().length<(G.p.length>1?2:1));
+
+function ready(){
+if(over())return finish();
+if(G.type=='surprise'&&G.spi!==G.i){G.spi=G.i;G.sp=['none','double','fast'][Math.random()*3|0]}
+if(cur().bot)return botTurn();
+screen(`${head()}<div class="c"><p>Turn ${G.i+1} / ${G.total}. ${G.p.length>1?'Phone '+esc(cur().n)+' ko dein.':'Tayyar?'}</p>${badge(special())}</div>
+<button class="hot" id="go">Letter dikhao, timer chalao</button><button class="alt" id="r">📜 Rules dekhein</button><button class="alt" id="q">Game band karein</button>`);
+btn('go',turn);btn('q',quit);btn('r',()=>rules(G.c,ready,'Game par wapas',ready));
+}
+
+function botTurn(){
+const L=letter(),lv=LEVEL[cur().bot];
+screen(`${head()}${badge(special())}<div class="tile">${L}</div><p class="c dots">🤖 Computer soch raha hai…</p><button class="alt" id="q">Game band karein</button>`);
+btn('q',quit);
+later=setTimeout(()=>{
+const ok=x=>!G.used.includes(norm(x))&&!(G.opts.includes('firstword')&&usedFirst(x));
+let free=BOT[L].filter(ok);if(!free.length)free=BOT[L].map(x=>x+' yaar').filter(ok);
+let t=free[Math.random()*free.length|0];
+if(t&&Math.random()<lv.miss)t=BOT[AZ[(AZ.indexOf(L)+1)%26]][0];
+play(t||'',10+Math.ceil((1-lv.d)*5));
+},Math.min(turnSec()*lv.d,5)*1000);
+}
+
+// One judge for people and the bot
+function play(t,pts){
+const why=check(t,letter())||(G.used.includes(norm(t))?'Yeh jumla pehle aa chuka hai':'')||(G.opts.includes('firstword')&&usedFirst(t)?'Pehla lafz dobara aa gaya':'');
+if(why){beep(220,.3);result(0,why,t)}else{const d=special()=='double';beep(880,.25);if(d)setTimeout(()=>beep(1320,.3),150);result(d?pts*2:pts,d?'Double! Sahi jawab!':'Sahi jawab!',t,true)}
+}
+
+function turn(){
+const chat=G.m=='chat',L=letter(),sec=turnSec(),dare=chat?'':(G.m=='couple'?LOVE:FUN)[G.i%5];
+screen(`${head()}${badge(special())}<div class="tile">${L}</div><div class="c say">Ab <b>${L}</b> se jumla bolo!<small>Kam az kam 2 lafz likhein${dare?' · Masti: '+dare:''}</small></div>
+${chat?`<div class="chat">${G.log.map(x=>`<div class="msg ${x.k?'r':''}"><b>${esc(G.p[x.k].n)}</b><br>${esc(x.t)}</div>`).join('')}</div>`:''}
+<div class="time" id="t">${sec}</div><div class="bar"><i id="b"></i></div>
+<input id="s" autocomplete="off" maxlength="200" placeholder="${L} se jumla…">
+<p class="err" id="e"></p><button id="done">Bhejein</button><button class="alt" id="q">Game band karein</button>`);
+const end=Date.now()+sec*1000;let last=sec;
+timer=setInterval(()=>{
+const left=(end-Date.now())/1000;
+if(left<=0){beep(180,.5);return result(0,'Time khatam!','')}
+const n=Math.ceil(left),el=document.getElementById('t');
+if(n!=last){last=n;if(n<=3){beep(660);el.classList.add('low')}}
+el.textContent=n;document.getElementById('b').style.width=left/sec*100+'%';
+},100);
+const submit=()=>{
+if(Date.now()>=end)return;
+const t=val('s').trim();
+if(!t){document.getElementById('e').textContent='Pehle jumla likhein';return}
+play(t,10+Math.ceil((end-Date.now())/1000/sec*5));
+};
+btn('done',submit);btn('q',quit);
+document.getElementById('s').onkeydown=e=>{if(e.key=='Enter')submit()};
+}
+
+function quit(e){const b=e.target;if(b.dataset.sure)return home();b.dataset.sure=1;b.textContent='Pakka band karna hai? Dobara dabayein'}
+
+function result(pts,msg,t,ok){
+const k=G.k,p=G.p[k];
+p.s+=pts;
+if(ok){G.used.push(norm(t));past.first.push(letter()+':'+firstWord(t))}
+else if(G.opts.includes('sudden')){p.out=true;msg+=' · Bahar!'}
+if(G.m=='chat')G.log.push({k,t:t||msg});
+G.i++;
+const end=over();
+screen(chips()+`<div class="c ${ok?'good':'bad'}"><div class="big">${ok?'🎉':p.out?'💀':'🙈'}</div><h2>${esc(msg)}</h2><p><b>${p.a} ${esc(p.n)}</b></p><p>${esc(t)}</p><div class="time">+${pts}</div></div><button id="next">${end?'Winner dekhein':'Agla turn'}</button>`);
+for(let j=1;j<=G.p.length;j++){const n=(k+j)%G.p.length;if(!G.p[n].out){G.k=n;break}}
+btn('next',ready);
+later=setTimeout(ready,2500);
+}
+
+// Sudden Death: survivors rank above eliminated players
+function board(list,sudden){
+const rank=p=>(sudden&&!p.out?10000:0)+p.s,s=[...list].sort((a,b)=>rank(b)-rank(a)),w=s.filter(p=>rank(p)==rank(s[0]));
+const title=s.length==1?`Aap ka score: ${s[0].s}`:rank(s[0])==0?'Koi point nahi bana':w.length>1?'Muqabla barabar!':`${esc(w[0].n)} ki jeet!`;
+return `<div class="c good"><div class="tile">🏆</div><h1>${title}</h1></div>${s.map(p=>`<div class="p"><span>${p.out?'💀':p.a} ${esc(p.n)}</span><b>${p.s}</b></div>`).join('')}`;
+}
+function finish(){
+const c=G.c;
+screen(board(G.p,G.opts.includes('sudden'))+`<button class="hot" id="re">Rematch</button><button class="alt" id="h">Main menu</button>`);
+[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.2),i*180));
+btn('re',()=>start(c));btn('h',home);
+}
+
+/* ===== Real online room (Supabase). Everything is judged by the server. ===== */
+const need=r=>{if(r.error)throw r.error;return r.data};
+const rpc=async(f,a)=>need(await sb.rpc(f,a));
+const store=(v)=>{try{if(v===undefined)return localStorage.getItem('am-room');v?localStorage.setItem('am-room',v):localStorage.removeItem('am-room')}catch(e){return null}};
+const say=t=>{const e=document.getElementById('e');if(e)e.textContent=t};
+
+let pending=false; // ek request chal rahi ho to doosra tap ignore
+const once=async f=>{if(pending)return;pending=true;try{await f()}finally{pending=false}};
+
+async function connect(){
+if(!window.supabase)throw Error('Connection library load nahi hui. Internet check karein.');
+sb=sb||window.supabase.createClient(SB_URL,SB_KEY);
+if(!need(await sb.auth.getSession()).session)need(await sb.auth.signInAnonymously());
+}
+
+function onlineHome(){
+stop();
+if(!SB_KEY){screen(`<h2>🌐 Online Room</h2><p>Online khel <b>abhi chalu nahi hai</b>: database aur publishable key lagna baqi hai. Is liye koi invite code nahi banta.</p><button id="back">Wapas</button>`);return btn('back',home)}
+screen(`<h2>🌐 Online Room</h2><label>Apna naam<input id="nm" maxlength="14" autocomplete="off" placeholder="Apna naam likhein"></label>
+<button class="hot" id="new">Create Room</button><h3>Ya code se join karein</h3><input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="Invite code"><button id="join">Join Room</button>
+${store()?'<button id="rej">🔄 Pichle room mein dobara jurein</button>':''}<p class="err" id="e"></p><button class="alt" id="back">Wapas</button>`);
+btn('back',home);
+const nm=()=>{const n=val('nm').trim();if(!n)say('Apna naam likhein');return n};
+const go=f=>once(async()=>{try{say('Connect ho raha hai…');await connect();await f()}catch(x){say(x.message)}});
+btn('new',()=>{const n=nm();if(n)createSetup(n)});
+btn('join',()=>{const n=nm(),code=val('code').trim().toUpperCase();if(!n)return;if(!code)return say('Invite code likhein');
+go(async()=>{const id=await rpc('join_room',{p_code:code,p_name:n,p_avatar:AV[Math.random()*6|0]});if(!id)return say('Code ghalat hai, room full hai, ya game chal raha hai');enter(id)})});
+if(store())btn('rej',()=>go(async()=>enter(store())));
+}
+
+function createSetup(n){
+screen(`<h2>Room ki settings</h2>${picker(15)}<p class="err" id="e"></p><button id="go">Aage: Rules</button><button class="alt" id="back">Wapas</button>`);
+wire();btn('back',onlineHome);
+btn('go',()=>{const c={m:'online',...picked()};
+rules(c,()=>once(async()=>{try{await connect();const d=await rpc('create_room',{p_name:n,p_avatar:AV[0],p_seconds:c.sec,p_type:c.type,p_opts:c.opts,p_from:c.from,p_to:c.to,p_order:c.order});enter(d[0].room_id)}catch(x){screen(`<p class="err">${esc(x.message)}</p><button id="back">Wapas</button>`);btn('back',onlineHome)}}),'Create Room',()=>createSetup(n))});
+}
+
+function enter(id){
+stop();store(id);O={id,sig:'',off:0,beat:0,busy:false};
+chan=sb.channel('room-'+id);
+const changed=()=>{if(O&&O.busy)O.again=true;else sync()};
+for(const t of ['game_rooms','room_players','game_turns','game_scores'])chan.on('postgres_changes',{event:'*',schema:'public',table:t,filter:(t=='game_rooms'?'id':'room_id')+'=eq.'+id},changed);
+chan.subscribe(state=>{if(state=='SUBSCRIBED'&&O){O.beat=0;changed()}}); // judne/dobara judne par poora state
+poll=setInterval(sync,2000);
+screen('<p class="c dots">Room load ho raha hai…</p>');sync();
+}
+
+async function sync(){
+const o=O;if(!o||o.busy)return;o.busy=true;
+try{
+if(Date.now()-o.beat>10000){o.beat=Date.now();const t=await rpc('heartbeat',{p_room:o.id});o.off=Date.parse(t)-Date.now()}
+const get=t=>sb.from(t).select('*').eq(t=='game_rooms'?'id':'room_id',o.id);
+const [r,pl,tu,sc]=(await Promise.all(['game_rooms','room_players','game_turns','game_scores'].map(get))).map(need);
+o.me=need(await sb.auth.getSession()).session.user.id;
+if(o===O&&chan&&r[0])draw(r[0],pl,tu,sc);
+}catch(x){
+if(o===O){if(/nahi hain|khatam ho chuka/.test(x.message)){stop();store('');screen(`<p class="err">${esc(x.message)}</p><button id="back">Wapas</button>`);btn('back',onlineHome)}
+else{o.beat=0;say('📡 Connection toot gaya. Dobara jur rahe hain…')}}
+}finally{o.busy=false;if(o.again){o.again=false;if(o===O&&chan)sync()}}
+}
+
+function act(f,a){return once(async()=>{try{await rpc(f,a);O.beat=0;await sync()}catch(x){say(x.message)}})}
+
+function draw(room,players,turns,scores){
+const R=room,here=players.filter(p=>!p.left_at).sort((a,b)=>a.seat-b.seat),me=here.find(p=>p.user_id==O.me);
+const mine=turns.filter(t=>t.game_no==R.game_no).sort((a,b)=>a.turn_no-b.turn_no),cur=mine.find(t=>t.status=='active'),last=mine.filter(t=>t.status!='active').pop();
+const now=Date.now()+O.off,online=p=>now-Date.parse(p.last_seen_at)<30000,host=R.host_id==O.me;
+const shown=R.status=='lobby'?here:players.filter(p=>scores.some(s=>s.game_no==R.game_no&&s.player_id==p.id));
+const list=shown.sort((a,b)=>a.seat-b.seat).map(p=>({id:p.id,n:p.name+(p.id==me?.id?' (Aap)':'')+(p.left_at?' (chala gaya)':online(p)?'':' 📡'),a:p.avatar,out:p.out_game==R.game_no,s:scores.find(s=>s.game_no==R.game_no&&s.player_id==p.id)?.score||0,host:p.user_id==R.host_id}));
+const waiting=R.status=='finished'?here.filter(p=>!scores.some(s=>s.game_no==R.game_no&&s.player_id==p.id)).map(p=>p.avatar+' '+p.name+(p.id==me?.id?' (Aap)':'')):[];
+const sig=JSON.stringify([R.status,R.game_no,cur?.id,last?.id,list,host,waiting]);
+if(R.status=='playing'&&!cur)return; // turn badal raha hai: agle refresh ka intezar
+if((cur&&!list.some(p=>p.id==cur.player_id))||(R.status!='lobby'&&!list.length))return; // data adhoora hai
+if(cur){const left=Math.max(0,(Date.parse(cur.deadline)-now)/1000);O.left=left;O.secs=cur.secs;if(left<=0)rpc('expire_turn',{p_room:O.id}).catch(()=>{})}
+if(sig==O.sig)return tick();
+const keep=O.turn==cur?.id&&document.getElementById('s')?.value;
+if(O.sig&&last&&O.last!=last.id)beep(last.status=='accepted'?880:220,.25);
+O.sig=sig;O.turn=cur?.id;O.last=last?.id;
+const chipsO=`<div class="chips">${list.map(p=>`<div class="chip ${p.id==cur?.player_id?'on':''} ${p.out?'out':''}">${p.out?'💀':p.a} ${esc(p.n)}<b>${p.s}</b></div>`).join('')}</div>`;
+const foot='<p class="err" id="e"></p><button class="alt" id="leave">Room chhorein</button>';
+if(R.status=='lobby'){
+screen(`<div class="c"><h2>Lobby: ${TYPES[R.game_type][1]}</h2><p>Invite code</p><div class="code">${R.code}</div></div><button id="share">📤 WhatsApp par code bhejein</button>
+${list.map(p=>`<div class="p"><span>${p.a} ${esc(p.n)}${p.host?' 👑 Host':''}</span><span>Tayyar</span></div>`).join('')}
+<p class="c">${list.length}/6 players. ${list.length<2?'Dost ka intezar…':host?'Aap start kar sakte hain.':'Host ke start karne ka intezar…'}</p>${host?'<button class="hot" id="startg">Start Game</button>':''}<button class="alt" id="r">📜 Rules</button>${foot}`);
+btn('share',()=>{const text=`Alphabet Masti khelein! Online Room mein yeh code daalein: ${R.code}\n${location.href.split('#')[0]}`;navigator.share?navigator.share({text}).catch(()=>{}):open('https://wa.me/?text='+encodeURIComponent(text))});
+btn('r',()=>rules({m:'online',type:R.game_type,opts:R.opts,sec:R.turn_seconds},()=>{O.sig='';sync()},'Lobby mein wapas',()=>{O.sig='';sync()}));
+if(host)btn('startg',()=>act('start_game',{p_room:O.id}));
+}else{
+const res=last?`<div class="p ${last.status=='accepted'?'good':'bad'}"><span>${last.status=='accepted'?'✅':'❌'} ${esc(list.find(p=>p.id==last.player_id)?.n||'')}: ${esc(last.sentence||'')} ${esc(last.reason||(last.status=='timeout'?'Time khatam':last.status=='skipped'?'Turn chhoot gaya':''))}</span><b>+${last.points}</b></div>`:'';
+if(R.status=='finished'||!cur){
+screen(board(list,R.opts.includes('sudden'))+res+(waiting.length?`<p class="c">Agle game mein shamil: ${esc(waiting.join(', '))}</p>`:'')+(host?'<button class="hot" id="re">Rematch</button>':'<p class="c">Rematch host shuru karega.</p>')+foot);
+if(host)btn('re',()=>act('rematch',{p_room:O.id}));
+}else{
+const who=list.find(p=>p.id==cur.player_id),my=cur.player_id==me?.id,L=cur.letter;
+screen(`${chipsO}<h2 class="c turn">${who.a} ${esc(who.n)} ki baari</h2>${badge(cur.special)}<div class="tile">${L}</div>
+<div class="c say">${my?`Ab <b>${L}</b> se jumla bolo!`:'Intezar karein…'}<small>Turn ${cur.turn_no} / ${R.total_turns}</small></div>
+<div class="time" id="t"></div><div class="bar"><i id="b"></i></div>${my?`<input id="s" autocomplete="off" maxlength="200" placeholder="${L} se jumla…"><button id="done">Bhejein</button>`:''}${res}${foot}`);
+if(my){const s=document.getElementById('s');if(keep)s.value=keep;
+const send=()=>val('s').trim()?act('submit_sentence',{p_turn:cur.id,p_text:val('s').trim()}):say('Pehle jumla likhein');
+btn('done',send);s.onkeydown=e=>{if(e.key=='Enter')send()}}
+tick();timer=setInterval(()=>{O.left=Math.max(0,O.left-.25);tick();if(!O.left)sync()},250);
+}}
+btn('leave',async()=>{const id=O.id;stop();store('');try{await rpc('leave_room',{p_room:id})}catch(x){}home()});
+}
+function tick(){const t=document.getElementById('t');if(t){t.textContent=Math.ceil(O.left);document.getElementById('b').style.width=O.left/O.secs*100+'%'}}
+home();
+</script>
+</body>
+</html>
